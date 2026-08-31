@@ -1,16 +1,16 @@
-import Header from "./components/layout/Header";
-import Footer from "./components/layout/Footer";
-import Hero from "./sections/Hero";
-import About from "./sections/About";
-import Skills from "./sections/Skills";
-import Projects from "./sections/Projects";
-import Contact from "./sections/Contact";
+import Header from "./features/layout/Header";
+import Footer from "./features/layout/Footer";
+import Hero from "./features/introduction/Hero";
+import About from "./features/about/About";
+import Skills from "./features/skills/Skills";
+import Projects from "./features/projects/Projects";
+import Contact from "./features/contact/Contact";
 
 export default function App() {
   return (
-    <div className="flex flex-col lg:flex-row min-h-screen bg-slate-50 font-sans text-slate-800 selection:bg-slate-900 selection:text-white">
+    <div className="flex flex-col lg:flex-row min-h-screen bg-zinc-50 font-sans text-zinc-800 selection:bg-zinc-900 selection:text-zinc-50 relative">
       <Header />
-      <div className="flex-grow flex flex-col lg:h-screen lg:overflow-y-auto">
+      <div id="main-content-scroll" className="flex-grow flex flex-col lg:h-screen lg:overflow-y-auto">
         <main className="flex-grow">
           <Hero />
           <Projects />
@@ -23,4 +23,3 @@ export default function App() {
     </div>
   );
 }
-

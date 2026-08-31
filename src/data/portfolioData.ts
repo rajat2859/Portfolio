@@ -14,7 +14,7 @@ export const PERSONAL_INFO = {
   },
   education: [
     {
-      degree: "B.Tech in Computer Science",
+      degree: "B.Tech",
       institution: "Annamalai University, Chennai",
       duration: "2017 - 2021",
     },
@@ -83,60 +83,41 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
 
 export const PROJECTS: Project[] = [
   {
-    id: "project-1",
-    title: "Marine Compliance Dashboard",
-    description: "A highly responsive compliance tracking and audit simulation platform built for maritime logistics.",
-    longDescription: "This advanced React and Next.js dashboard helps logistics coordinators track real-time vessel checklists and audit reports. It reduces simulated compliance tracking time by 25% through lazy data rendering and robust client-side caching.",
-    tags: ["React.js", "Next.js", "Material-UI", "REST APIs", "State Management"],
-    githubUrl: "https://github.com/rajat3804/marine-compliance-dashboard",
-    liveUrl: "https://github.com/rajat3804/marine-compliance-dashboard", // demo anchor
-    role: "Lead Full Stack Engineer",
-    client: "RK Marine Operations (Simulation)",
-    duration: "October 2025",
+    id: "top-grade-movers",
+    title: "Top Grade Movers - Relocation & Logistics Platform",
+    description: "A high-converting, mobile-responsive WordPress website built for a premier Auckland-based moving company with dynamic quote calculators and regional SEO optimization.",
+    longDescription: "Engineered an end-to-end relocation platform on WordPress with custom PHP theme styling, interactive quote calculation workflows, and local SEO architecture. Designed to handle high-traffic residential and commercial move requests with lightning-fast mobile responsiveness.",
+    tags: ["WordPress", "PHP", "SEO", "MySQL", "JavaScript", "Responsive UI"],
+    githubUrl: "",
+    liveUrl: "https://topgrademovers.co.nz/",
+    role: "WordPress & Full Stack Developer",
+    client: "Top Grade Movers (Auckland, NZ)",
+    duration: "Production Live",
     features: [
-      "Interactive, color-coded vessel safety checklists with progress persistence.",
-      "Real-time audit updates using custom state models and dynamic JSON hooks.",
-      "Dynamic data rendering with optimization hooks reducing page load time by 25%.",
-      "Comprehensive compliance reports generated on-the-fly for maritime inspectors."
+      "Custom responsive WordPress architecture with mobile-optimized instant quote calculation workflows.",
+      "Local SEO structure with rich JSON-LD schema markup targeting Auckland & North Island service areas.",
+      "Automated lead intake forms and secure email routing for domestic and commercial relocations.",
+      "Core Web Vitals tuning with server-level caching and compressed asset delivery for sub-second speeds."
     ],
-    imageSource: "marine_compliance_dashboard"
+    imageSource: "top_grade_movers"
   },
   {
-    id: "project-2",
-    title: "API-Driven Enterprise SEO Hub",
-    description: "An optimization and performance engine built to boost organic rankings of large content networks.",
-    longDescription: "A custom-tailored web experience designed to automate standard technical SEO tasks. This platform scans layouts, auto-generates semantic structured JSON-LD schemas, and pre-renders indexable pages so crawler budget is fully utilized.",
-    tags: ["Next.js", "SEO", "JSON-LD", "Tailwind CSS", "Node.js"],
+    id: "shubham-threads",
+    title: "Shubham Threads - Modern E-Commerce Store",
+    description: "An active under-development e-commerce platform built with React, modern state management, and a dedicated backend for seamless thread catalog shopping.",
+    longDescription: "Engineered with a modern React.js frontend architecture and a scalable Node.js / REST API backend. Shubham Threads delivers real-time product filtering across extensive thread ply/color inventories, persistent cart management, and streamlined checkout pipelines.",
+    tags: ["React.js", "Node.js", "E-Commerce", "Tailwind CSS", "REST API", "State Management"],
     githubUrl: "https://github.com/rajat2859",
-    liveUrl: "#",
-    role: "SEO Architect / Developer",
-    client: "Digital Web Solutions clients",
-    duration: "November 2025",
+    liveUrl: "https://shubham-threads.netlify.app/",
+    role: "Full Stack React Developer",
+    client: "Shubham Threads",
+    duration: "In Active Development",
     features: [
-      "Automated structured schema JSON-LD validator and injector.",
-      "Sitemap generator engine keeping index files synchronized with new layout updates.",
-      "Lighthouse performance tracking dashboard scoring above 95 in Core Web Vitals.",
-      "Responsive minimal interface optimized for simple cross-device monitoring."
+      "Component-driven React UI with real-time thread search, multi-attribute filtering (ply, material, color).",
+      "Scalable backend REST API handling inventory data, catalog categorization, and order schemas.",
+      "Client-side cart state management with persistent storage and localized checkout calculation.",
+      "Continuous deployment workflow on Netlify with fully responsive mobile-first UI patterns."
     ],
-    imageSource: "seo_hub"
-  },
-  {
-    id: "project-3",
-    title: "Python Automation Workflow Bot Suite",
-    description: "A comprehensive backend suite of scripts and automated scrapers executing daily cron jobs.",
-    longDescription: "Designed for a major digital marketing business, this automation suite connects multiple third-party APIs (Google Search Console, social channels, and PostgreSQL databases) to run reporting, notify managers, and extract intelligence.",
-    tags: ["Python", "API Integration", "PostgreSQL", "Workflow Automation"],
-    githubUrl: "https://github.com/rajat2859",
-    liveUrl: "#",
-    role: "Script Architect & Automation Dev",
-    client: "Freelance",
-    duration: "August 2025",
-    features: [
-      "Secured API connectors interfacing with several enterprise dashboard services.",
-      "Scheduled reporting engines syncing data sets directly into local PostgreSQL instances.",
-      "Discord and Telegram alert modules triggering on critical process errors.",
-      "High-speed data cleansing scripts designed to format raw logs into pristine analytics."
-    ],
-    imageSource: "python_bot_suite"
+    imageSource: "shubham_threads"
   }
 ];

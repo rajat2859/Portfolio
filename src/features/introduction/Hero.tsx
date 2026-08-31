@@ -109,7 +109,7 @@ export default function Hero() {
           </div>
           <div className="border-l-2 border-zinc-200 pl-3 sm:pl-4">
             <p className="font-mono text-[9px] uppercase tracking-[0.15em] sm:tracking-[0.2em] font-semibold text-zinc-400">Focus Core</p>
-            <p className="mt-1 font-sans text-xs font-bold text-zinc-900">React, Python, SEO</p>
+            <p className="mt-1 font-sans text-xs font-bold text-zinc-900">PHP, Laravel, WordPress & Backend</p>
           </div>
           <div className="border-l-2 border-indigo-600 pl-3 sm:pl-4">
             <p className="font-mono text-[9px] uppercase tracking-[0.15em] sm:tracking-[0.2em] font-semibold text-zinc-400">Bookings</p>

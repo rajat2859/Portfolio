@@ -1,259 +1,209 @@
-import { useState, useEffect, MouseEvent } from "react";
-import { Menu, X, ArrowUpRight, Github, Mail, Phone, MapPin } from "lucide-react";
-import { motion, AnimatePresence } from "motion/react";
+import { useState, useEffect, useRef } from "react";
+import { Menu, X, ArrowUpRight } from "lucide-react";
+import SocialLinks from "../../components/ui/SocialLinks";
 import { PERSONAL_INFO } from "../../data/portfolioData";
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
+  const mobileHeaderRef = useRef<HTMLElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const [activeSection, setActiveSection] = useState("hero");
 
   const navItems = [
     { name: "Projects", href: "#projects", num: "01" },
-    { name: "Experience", href: "#experience", num: "02" },
-    { name: "Skills", href: "#skills", num: "03" },
-    { name: "About", href: "#about", num: "04" },
+    { name: "About", href: "#about", num: "02" },
+    { name: "Experience", href: "#experience", num: "03" },
+    { name: "Skills", href: "#skills", num: "04" },
     { name: "Contact", href: "#contact", num: "05" },
   ];
 
   useEffect(() => {
-    const sectionIds = ["hero", "projects", "experience", "skills", "about", "contact"];
-    const observerCallback = (entries: IntersectionObserverEntry[]) => {
-      const activeEntry = entries.find(entry => entry.isIntersecting);
-      if (activeEntry) {
-        setActiveSection(activeEntry.target.id);
-      }
+    const sectionIds = [
+      "hero",
+      "projects",
+      "about",
+      "experience",
+      "skills",
+      "contact",
+    ];
+    let frame = 0;
+    const updateActiveSection = () => {
+      frame = 0;
+      const marker = window.innerWidth >= 1024 ? 100 : 120;
+      const sections = sectionIds.flatMap((id) => {
+        const element = document.getElementById(id);
+        return element
+          ? [{ id, top: element.getBoundingClientRect().top }]
+          : [];
+      });
+      const passed = sections.filter((section) => section.top <= marker);
+      const latestTop = Math.max(...passed.map((section) => section.top));
+      // About and Experience share a row on desktop. Keep the selected link
+      // while both headings occupy the same position.
+      const current = passed.filter(
+        (section) => Math.abs(section.top - latestTop) < 2,
+      );
+      setActiveSection((previous) =>
+        current.some((section) => section.id === previous)
+          ? previous
+          : (current[0]?.id ?? "hero"),
+      );
     };
-
-    const scrollContainer = document.getElementById("main-content-scroll");
-    const isDesktop = window.innerWidth >= 1024;
-
-    const observer = new IntersectionObserver(observerCallback, {
-      root: isDesktop && scrollContainer ? scrollContainer : null,
-      rootMargin: "-15% 0px -65% 0px",
-      threshold: 0.1
-    });
-
-    sectionIds.forEach(id => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-
-    return () => observer.disconnect();
+    const scheduleUpdate = () => {
+      if (!frame) frame = requestAnimationFrame(updateActiveSection);
+    };
+    const resizeObserver = new ResizeObserver(scheduleUpdate);
+    resizeObserver.observe(document.getElementById("main-content")!);
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    updateActiveSection();
+    return () => {
+      cancelAnimationFrame(frame);
+      resizeObserver.disconnect();
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+    };
   }, []);
 
-  const handleNavClick = (e: MouseEvent<HTMLAnchorElement>, href: string) => {
-    e.preventDefault();
-    const targetId = href.replace("#", "");
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const closeOnDesktop = () => {
+      if (desktop.matches) setIsOpen(false);
+    };
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => desktop.removeEventListener("change", closeOnDesktop);
+  }, []);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    const onPointerDown = (event: PointerEvent) => {
+      if (!mobileHeaderRef.current?.contains(event.target as Node))
+        setIsOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, [isOpen]);
+
+  const handleNavClick = (href: string) => {
     setIsOpen(false);
-    setActiveSection(targetId);
-
-    const isDesktop = window.innerWidth >= 1024;
-    const scrollContainer = document.getElementById("main-content-scroll");
-
-    if (targetId === "hero") {
-      if (isDesktop && scrollContainer) {
-        scrollContainer.scrollTo({ top: 0, behavior: "smooth" });
-      } else {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-      return;
-    }
-
-    // Use requestAnimationFrame / timeout so menu collapse doesn't disrupt scroll destination
-    setTimeout(() => {
-      const targetElement = document.getElementById(targetId);
-      if (!targetElement) return;
-
-      if (isDesktop && scrollContainer) {
-        const containerRect = scrollContainer.getBoundingClientRect();
-        const targetRect = targetElement.getBoundingClientRect();
-        const relativeTop = targetRect.top - containerRect.top + scrollContainer.scrollTop;
-        scrollContainer.scrollTo({ top: relativeTop, behavior: "smooth" });
-      } else {
-        // Mobile header height is 64px, give 12px extra breathing margin
-        const headerOffset = 76;
-        const elementPosition = targetElement.getBoundingClientRect().top;
-        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-        window.scrollTo({
-          top: Math.max(0, offsetPosition),
-          behavior: "smooth"
-        });
-      }
-    }, 60);
+    setActiveSection(href.slice(1));
   };
+
+  const renderLinks = () =>
+    navItems.map((item) => (
+      <a
+        key={item.href}
+        href={item.href}
+        onClick={() => handleNavClick(item.href)}
+        aria-current={
+          activeSection === item.href.slice(1) ? "location" : undefined
+        }
+        className="nav-link"
+      >
+        <span className="nav-number">{item.num}</span>
+        <span>{item.name}</span>
+        <ArrowUpRight size={15} />
+      </a>
+    ));
 
   return (
     <>
-      {/* Permanent Desktop Sidebar: Visible only on lg (1024px) screen sizes and larger */}
-      <aside className="hidden lg:flex w-80 shrink-0 border-r border-zinc-200 bg-white flex-col p-10 h-screen sticky top-0 justify-between select-none">
-        <div>
-          <div className="w-12 h-12 bg-zinc-900 rounded-md mb-6 flex items-center justify-center text-white font-display font-black text-lg shadow-sm">
-            RV
-          </div>
-          <h1 className="text-xl font-bold tracking-tight text-zinc-900 font-display">
+      <aside className="desktop-sidebar">
+        <a
+          href="#hero"
+          className="brand"
+          aria-label="Rajat Verma, back to home"
+          onClick={() => handleNavClick("#hero")}
+        >
+          <span className="brand-mark">
+            rv<span>.</span>
+          </span>
+          <span className="brand-name">
             {PERSONAL_INFO.name}
-          </h1>
-          <p className="text-indigo-600 mt-1 font-mono text-[11px] uppercase tracking-wider font-bold">
-            {PERSONAL_INFO.shortTitle}
-          </p>
-          <p className="text-zinc-400 text-[10px] uppercase font-mono mt-0.5 tracking-widest">
-            Digital Web Solutions
-          </p>
-        </div>
-
-        <nav className="my-8 flex-grow flex flex-col justify-center space-y-6">
-          {navItems.map((item) => {
-            const normalizedHref = item.href.replace("#", "");
-            const isCurrent = activeSection === normalizedHref;
-            return (
-              <a
-                key={item.name}
-                href={item.href}
-                onClick={(e) => handleNavClick(e, item.href)}
-                className={`flex items-center text-xs uppercase tracking-wider transition-all duration-150 group ${
-                  isCurrent
-                    ? "text-zinc-950 font-bold"
-                    : "text-zinc-400 hover:text-zinc-900 font-medium"
-                }`}
-              >
-                <span
-                  className={`transition-all duration-150 mr-4 ${
-                    isCurrent
-                      ? "w-8 h-[2px] bg-zinc-950"
-                      : "w-4 h-[1px] bg-zinc-200 group-hover:w-8 group-hover:h-[2px] group-hover:bg-zinc-950"
-                  }`}
-                />
-                <span className="font-mono text-[10px] mr-2 text-zinc-300 group-hover:text-zinc-500">
-                  {item.num}
-                </span>
-                {item.name}
-              </a>
-            );
-          })}
+            <small>Full Stack Developer</small>
+          </span>
+        </a>
+        <nav aria-label="Primary navigation" className="desktop-navigation">
+          <p className="nav-caption">Explore</p>
+          {renderLinks()}
         </nav>
-
-        <div>
-          <div className="flex space-x-2.5 mb-6">
-            <a
-              href={PERSONAL_INFO.contact.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-8 h-8 rounded-md border border-zinc-200 flex items-center justify-center text-zinc-600 hover:bg-zinc-900 hover:text-white hover:border-zinc-900 transition-all text-xs font-mono font-bold"
-              title="GitHub Profile"
-            >
-              GH
-            </a>
-            <a
-              href={`mailto:${PERSONAL_INFO.contact.email}`}
-              className="w-8 h-8 rounded-md border border-zinc-200 flex items-center justify-center text-zinc-600 hover:bg-zinc-900 hover:text-white hover:border-zinc-900 transition-all text-xs font-mono font-bold"
-              title="Direct Mail"
-            >
-              ML
-            </a>
-            <a
-              href={`tel:${PERSONAL_INFO.contact.phone.replace(/\s+/g, '')}`}
-              className="w-8 h-8 rounded-md border border-zinc-200 flex items-center justify-center text-zinc-600 hover:bg-zinc-900 hover:text-white hover:border-zinc-900 transition-all text-xs font-mono font-bold"
-              title="Call"
-            >
-              PH
-            </a>
-          </div>
-          <p className="text-[10px] text-zinc-400 uppercase tracking-widest leading-relaxed font-mono">
-            © {new Date().getFullYear()} / Built with Precision
+        <div className="sidebar-bottom">
+          <a
+            href="#contact"
+            className="availability-card"
+            onClick={() => handleNavClick("#contact")}
+          >
+            <span className="availability">
+              <i /> Available for work
+            </span>
+            <span>
+              Have something in mind?
+              <ArrowUpRight size={16} />
+            </span>
+          </a>
+          <SocialLinks />
+          <p className="sidebar-location">
+            Based in Gurgaon, India
+            <br />
+            Working with teams everywhere.
           </p>
         </div>
       </aside>
-
-      {/* Mobile & Tablet Header: Sticky top header with action drawer */}
-      <header className="lg:hidden sticky top-0 z-50 border-b border-zinc-200 bg-white/90 backdrop-blur-md w-full">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex h-16 items-center justify-between">
-            <a href="#hero" onClick={(e) => handleNavClick(e, "#hero")} className="flex items-center gap-3">
-              <div className="w-9 h-9 bg-zinc-900 rounded-md flex items-center justify-center text-white font-display font-bold text-sm">
-                RV
-              </div>
-              <div className="flex flex-col">
-                <span className="font-display text-sm font-extrabold tracking-tight text-zinc-900 uppercase">
-                  {PERSONAL_INFO.name}
-                </span>
-                <span className="font-mono text-[9px] tracking-widest text-indigo-600 uppercase font-bold">
-                  {PERSONAL_INFO.shortTitle}
-                </span>
-              </div>
-            </a>
-
-            <button
-              onClick={() => setIsOpen(!isOpen)}
-              className="rounded-md p-2 text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900 transition-colors cursor-pointer"
-              aria-label="Toggle navigation menu"
-            >
-              {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-            </button>
-          </div>
+      <header
+        ref={mobileHeaderRef}
+        className="mobile-header"
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget as Node | null))
+            setIsOpen(false);
+        }}
+      >
+        <div className="mobile-header-inner">
+          <a
+            href="#hero"
+            className="brand"
+            onClick={() => handleNavClick("#hero")}
+          >
+            <span className="brand-mark">
+              rv<span>.</span>
+            </span>
+            <span className="brand-name">
+              {PERSONAL_INFO.name}
+              <small>Full Stack Developer</small>
+            </span>
+          </a>
+          <button
+            ref={menuButtonRef}
+            type="button"
+            className="menu-toggle"
+            aria-label="Toggle navigation menu"
+            aria-expanded={isOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setIsOpen((open) => !open)}
+          >
+            {isOpen ? <X size={22} /> : <Menu size={22} />}
+          </button>
         </div>
-
-        <AnimatePresence>
-          {isOpen && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ type: "spring", stiffness: 500, damping: 36 }}
-              style={{ overflow: "hidden" }}
-              className="border-b border-zinc-200 bg-white"
-            >
-              <div className="space-y-1 px-4 pt-3 pb-6 border-t border-zinc-100">
-                {navItems.map((item) => {
-                  const normalizedHref = item.href.replace("#", "");
-                  const isCurrent = activeSection === normalizedHref;
-                  return (
-                    <a
-                      key={item.name}
-                      href={item.href}
-                      onClick={(e) => handleNavClick(e, item.href)}
-                      className={`flex items-center justify-between rounded-lg px-3.5 py-3 text-sm font-semibold transition-colors ${
-                        isCurrent
-                          ? "bg-zinc-900 text-white shadow-xs"
-                          : "text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950 active:bg-zinc-200"
-                      }`}
-                    >
-                      <div className="flex items-center gap-3">
-                        <span className={`font-mono text-xs ${isCurrent ? "text-zinc-300" : "text-zinc-400"}`}>
-                          {item.num}
-                        </span>
-                        <span>{item.name}</span>
-                      </div>
-                      <ArrowUpRight className={`h-4 w-4 ${isCurrent ? "text-zinc-300" : "text-zinc-400"}`} />
-                    </a>
-                  );
-                })}
-                <div className="pt-4 mt-4 border-t border-zinc-100 px-3 flex items-center justify-between">
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-400 font-semibold">CONNECT DIRECT</span>
-                  <div className="flex space-x-2">
-                    <a
-                      href={PERSONAL_INFO.contact.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-9 h-9 rounded-md border border-zinc-200 flex items-center justify-center text-zinc-700 hover:bg-zinc-900 hover:text-white hover:border-zinc-900 transition-all"
-                      aria-label="GitHub profile"
-                    >
-                      <Github className="h-4 w-4" />
-                    </a>
-                    <a
-                      href={`mailto:${PERSONAL_INFO.contact.email}`}
-                      className="w-9 h-9 rounded-md border border-zinc-200 flex items-center justify-center text-zinc-700 hover:bg-zinc-900 hover:text-white hover:border-zinc-900 transition-all"
-                      aria-label="Send email"
-                    >
-                      <Mail className="h-4 w-4" />
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+        {isOpen && (
+          <nav
+            id="mobile-navigation"
+            aria-label="Mobile navigation"
+            className="mobile-navigation"
+          >
+            {renderLinks()}
+            <SocialLinks labels />
+          </nav>
+        )}
       </header>
     </>
   );
 }
-

@@ -10,7 +10,7 @@ export const PERSONAL_INFO = {
     phone: "+91 9818391472",
     location: "5/62 Shivaji Nagar, Gurgaon, Haryana, India",
     githubUrl: "https://github.com/rajat2859",
-    linkedinUrl: "#", // placeholder that can be customized
+    linkedinUrl: "https://www.linkedin.com/in/rajat-verma-49a9b1181/",
   },
   education: [
     {
@@ -85,7 +85,7 @@ export const PROJECTS: Project[] = [
   {
     id: "top-grade-movers",
     title: "Top Grade Movers - Relocation & Logistics Platform",
-    description: "A high-converting, mobile-responsive WordPress website built for a premier Auckland-based moving company with dynamic quote calculators and regional SEO optimization.",
+    description: "A responsive WordPress website for a New Zealand moving company, bringing service information, quote requests, and local search visibility together.",
     longDescription: "Engineered an end-to-end relocation platform on WordPress with custom PHP theme styling, interactive quote calculation workflows, and local SEO architecture. Designed to handle high-traffic residential and commercial move requests with lightning-fast mobile responsiveness.",
     tags: ["WordPress", "PHP", "SEO", "MySQL", "JavaScript", "Responsive UI"],
     githubUrl: "",
@@ -104,8 +104,8 @@ export const PROJECTS: Project[] = [
   {
     id: "shubham-threads",
     title: "Shubham Threads - Modern E-Commerce Store",
-    description: "An active under-development e-commerce platform built with React, modern state management, and a dedicated backend for seamless thread catalog shopping.",
-    longDescription: "Engineered with a modern React.js frontend architecture and a scalable Node.js / REST API backend. Shubham Threads delivers real-time product filtering across extensive thread ply/color inventories, persistent cart management, and streamlined checkout pipelines.",
+    description: "A modern fashion storefront built with React, featuring a responsive product catalog and shopping experience. Currently in active development.",
+    longDescription: "A fashion storefront built with a modern React.js frontend and a Node.js / REST API backend. Shubham Threads brings product browsing, shopping categories, and cart management into a responsive shopping experience.",
     tags: ["React.js", "Node.js", "E-Commerce", "Tailwind CSS", "REST API", "State Management"],
     githubUrl: "https://github.com/rajat2859",
     liveUrl: "https://shubham-threads.netlify.app/",
@@ -113,7 +113,7 @@ export const PROJECTS: Project[] = [
     client: "Shubham Threads",
     duration: "In Active Development",
     features: [
-      "Component-driven React UI with real-time thread search, multi-attribute filtering (ply, material, color).",
+      "Component-driven React storefront with product search and category-based shopping navigation.",
       "Scalable backend REST API handling inventory data, catalog categorization, and order schemas.",
       "Client-side cart state management with persistent storage and localized checkout calculation.",
       "Continuous deployment workflow on Netlify with fully responsive mobile-first UI patterns."

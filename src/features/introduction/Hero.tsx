@@ -6,7 +6,6 @@ import {
   Database,
   MapPin,
 } from "lucide-react";
-import { motion } from "motion/react";
 import { CONTACT_LINKS } from "../../data/contactLinks";
 
 export default function Hero() {
@@ -21,12 +20,7 @@ export default function Hero() {
         </span>
       </div>
       <div className="hero-grid">
-        <motion.div
-          className="hero-copy"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.35 }}
-        >
+        <div className="hero-copy">
           <p className="hero-intro">
             Hi, I'm Rajat Verma <span aria-hidden="true">↗</span>
           </p>
@@ -51,7 +45,7 @@ export default function Hero() {
             <MapPin size={15} /> Gurgaon, India <span>·</span> Available
             worldwide
           </p>
-        </motion.div>
+        </div>
         <div
           className="craft-card"
           aria-label="Connecting thoughtful interfaces, clean code, and reliable systems"

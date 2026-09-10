@@ -1,4 +1,6 @@
-import { useState } from "react";
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, ChevronDown, ChevronUp, Github } from "lucide-react";
 import type { Project } from "../../types";
 
@@ -11,6 +13,14 @@ export default function ProjectCard({
 }) {
   const [showDetails, setShowDetails] = useState(false);
   const [imageFailed, setImageFailed] = useState(false);
+  const imageRef = useRef<HTMLImageElement>(null);
+
+  useEffect(() => {
+    // A server-rendered image can fail before React attaches its error handler.
+    const image = imageRef.current;
+    if (image?.complete && image.naturalWidth === 0) setImageFailed(true);
+  }, []);
+
   const title = project.title.split(" - ")[0];
   return (
     <article className="project-card">
@@ -26,7 +36,7 @@ export default function ProjectCard({
           <span />
           <span />
           <p>
-            {project.liveUrl?.replace(/^https?:\/\//, "").replace(/\/$/, "")}
+            {project.liveUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")}
           </p>
           <ArrowUpRight size={13} />
         </div>
@@ -37,6 +47,7 @@ export default function ProjectCard({
           </div>
         ) : (
           <img
+            ref={imageRef}
             src={`/projects/${project.id}.png`}
             alt={`${title} website homepage`}
             width={1440}

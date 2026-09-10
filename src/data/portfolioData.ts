@@ -1,14 +1,12 @@
-import { Project, Experience, SkillCategory } from "../types";
+import type { Project, Experience, SkillCategory } from "../types";
 
 export const PERSONAL_INFO = {
   name: "Rajat Verma",
   shortTitle: "Full Stack Developer",
-  tagline: "Building high-performance, responsive full-stack web applications with precision layout & clean code.",
   aboutMe: "I am a Full Stack Web Developer at Digital Web Solutions specializing in SEO and performance-driven web applications. I am highly proficient in JavaScript, React.js, Next.js, Python, PHP, and PostgreSQL, focusing on API integrations and back-end optimization. I am skilled at translating complex Figma designs into pixel-perfect, responsive interfaces that drive real engagement and business growth.",
   contact: {
     email: "rajatverma3804@gmail.com",
     phone: "+91 9818391472",
-    location: "5/62 Shivaji Nagar, Gurgaon, Haryana, India",
     githubUrl: "https://github.com/rajat2859",
     linkedinUrl: "https://www.linkedin.com/in/rajat-verma-49a9b1181/",
   },
@@ -86,38 +84,29 @@ export const PROJECTS: Project[] = [
     id: "top-grade-movers",
     title: "Top Grade Movers - Relocation & Logistics Platform",
     description: "A responsive WordPress website for a New Zealand moving company, bringing service information, quote requests, and local search visibility together.",
-    longDescription: "Engineered an end-to-end relocation platform on WordPress with custom PHP theme styling, interactive quote calculation workflows, and local SEO architecture. Designed to handle high-traffic residential and commercial move requests with lightning-fast mobile responsiveness.",
     tags: ["WordPress", "PHP", "SEO", "MySQL", "JavaScript", "Responsive UI"],
-    githubUrl: "",
     liveUrl: "https://topgrademovers.co.nz/",
     role: "WordPress & Full Stack Developer",
-    client: "Top Grade Movers (Auckland, NZ)",
-    duration: "Production Live",
     features: [
       "Custom responsive WordPress architecture with mobile-optimized instant quote calculation workflows.",
       "Local SEO structure with rich JSON-LD schema markup targeting Auckland & North Island service areas.",
       "Automated lead intake forms and secure email routing for domestic and commercial relocations.",
       "Core Web Vitals tuning with server-level caching and compressed asset delivery for sub-second speeds."
-    ],
-    imageSource: "top_grade_movers"
+    ]
   },
   {
     id: "shubham-threads",
     title: "Shubham Threads - Modern E-Commerce Store",
     description: "A modern fashion storefront built with React, featuring a responsive product catalog and shopping experience. Currently in active development.",
-    longDescription: "A fashion storefront built with a modern React.js frontend and a Node.js / REST API backend. Shubham Threads brings product browsing, shopping categories, and cart management into a responsive shopping experience.",
     tags: ["React.js", "Node.js", "E-Commerce", "Tailwind CSS", "REST API", "State Management"],
     githubUrl: "https://github.com/rajat2859",
     liveUrl: "https://shubham-threads.netlify.app/",
     role: "Full Stack React Developer",
-    client: "Shubham Threads",
-    duration: "In Active Development",
     features: [
       "Component-driven React storefront with product search and category-based shopping navigation.",
       "Scalable backend REST API handling inventory data, catalog categorization, and order schemas.",
       "Client-side cart state management with persistent storage and localized checkout calculation.",
       "Continuous deployment workflow on Netlify with fully responsive mobile-first UI patterns."
-    ],
-    imageSource: "shubham_threads"
+    ]
   }
 ];

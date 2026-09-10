@@ -2,15 +2,11 @@ export interface Project {
   id: string;
   title: string;
   description: string;
-  longDescription?: string;
   tags: string[];
   githubUrl?: string;
-  liveUrl?: string;
+  liveUrl: string;
   role: string;
-  client?: string;
-  duration: string;
   features: string[];
-  imageSource?: string;
 }
 
 export interface Experience {
@@ -26,11 +22,4 @@ export interface Experience {
 export interface SkillCategory {
   title: string;
   skills: string[];
-}
-
-export interface ContactFormData {
-  name: string;
-  email: string;
-  subject: string;
-  message: string;
 }

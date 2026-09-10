@@ -3,7 +3,6 @@
 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-display: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -321,7 +320,6 @@ button:disabled {
 .nav-number {
   font-family: var(--font-mono);
   font-size: 10px;
-  opacity: 0.7;
 }
 .nav-link > svg {
   margin-left: auto;
@@ -394,6 +392,13 @@ button:disabled {
   gap: 40px;
   padding: 56px 0;
   align-items: center;
+}
+@keyframes hero-reveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.hero-copy {
+  animation: hero-reveal 0.35s ease-out;
 }
 .hero-intro {
   font-size: 14px;
@@ -1000,7 +1005,7 @@ button:disabled {
   color: var(--accent);
 }
 .skill-card-top > span {
-  color: #808b97;
+  color: var(--muted);
   font: 10px var(--font-mono);
 }
 .skill-card h3 {
@@ -1248,7 +1253,7 @@ button:disabled {
   .nav-caption {
     font-family: var(--font-mono);
     font-size: 9px;
-    color: #6f7a88;
+    color: var(--muted);
     letter-spacing: 0.1em;
     text-transform: uppercase;
     margin: 0 12px 14px;

@@ -1,3 +1,5 @@
+"use client";
+
 import { useState, useEffect, useRef } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import SocialLinks from "../../components/ui/SocialLinks";
@@ -130,7 +132,7 @@ export default function Header() {
           </span>
           <span className="brand-name">
             {PERSONAL_INFO.name}
-            <small>Full Stack Developer</small>
+            <small>{PERSONAL_INFO.shortTitle}</small>
           </span>
         </a>
         <nav aria-label="Primary navigation" className="desktop-navigation">
@@ -178,7 +180,7 @@ export default function Header() {
             </span>
             <span className="brand-name">
               {PERSONAL_INFO.name}
-              <small>Full Stack Developer</small>
+              <small>{PERSONAL_INFO.shortTitle}</small>
             </span>
           </a>
           <button

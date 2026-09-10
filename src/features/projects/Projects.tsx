@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import { PROJECTS } from "../../data/portfolioData";
 import SectionHeading from "../../components/ui/SectionHeading";

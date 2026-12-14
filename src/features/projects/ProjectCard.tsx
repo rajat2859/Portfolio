@@ -22,12 +22,16 @@ export default function ProjectCard({
   }, []);
 
   const title = project.title.split(" - ")[0];
+  const liveLinkRel =
+    project.id === "top-grade-movers"
+      ? "nofollow noopener noreferrer"
+      : "noopener noreferrer";
   return (
     <article className="project-card">
       <a
         href={project.liveUrl}
         target="_blank"
-        rel="noopener noreferrer"
+        rel={liveLinkRel}
         className={`project-preview preview-${project.id}`}
         aria-label={`Preview ${title} website`}
       >
@@ -109,7 +113,7 @@ export default function ProjectCard({
           </ul>
         </div>
         <div className="project-links">
-          <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+          <a href={project.liveUrl} target="_blank" rel={liveLinkRel}>
             Visit website <ArrowUpRight size={17} />
           </a>
           {project.githubUrl ? (

@@ -69,17 +69,13 @@ export default function ProjectCard({
         <div className="project-meta">
           <span>
             0{index + 1} /{" "}
-            {project.id === "top-grade-movers"
-              ? "Business website"
-              : "E-commerce"}
+            {project.category}
           </span>
           <span
-            className={`project-status ${project.id === "shubham-threads" ? "in-progress" : ""}`}
+            className={`project-status ${project.status === "concept" ? "in-progress" : ""}`}
           >
             <i />
-            {project.id === "top-grade-movers"
-              ? "Live project"
-              : "In development"}
+            {project.status === "concept" ? "Concept" : "Live project"}
           </span>
         </div>
         <h3>{title}</h3>
@@ -125,9 +121,9 @@ export default function ProjectCard({
             >
               <Github size={16} /> GitHub profile
             </a>
-          ) : (
+          ) : project.isClientProject ? (
             <span>Client project</span>
-          )}
+          ) : null}
         </div>
       </div>
     </article>

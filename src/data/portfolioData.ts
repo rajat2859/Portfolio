@@ -87,6 +87,9 @@ export const PROJECTS: Project[] = [
     tags: ["WordPress", "PHP", "SEO", "MySQL", "JavaScript", "Responsive UI"],
     liveUrl: "https://topgrademovers.co.nz/",
     role: "WordPress & Full Stack Developer",
+    category: "Business website",
+    status: "live",
+    isClientProject: true,
     features: [
       "Custom responsive WordPress architecture with mobile-optimized instant quote calculation workflows.",
       "Local SEO structure with rich JSON-LD schema markup targeting Auckland & North Island service areas.",
@@ -95,13 +98,63 @@ export const PROJECTS: Project[] = [
     ]
   },
   {
+    id: "motion-gt-rx",
+    title: "MOTION GT-RX - Sports Coupe Showcase & Configurator",
+    description: "A dark, cinematic launch site for a grand touring coupe, with a model overview, performance specifications and a build configurator with live INR pricing.",
+    tags: ["React.js", "Tailwind CSS", "JavaScript", "Responsive UI"],
+    liveUrl: "https://lucent-syrniki-8b37b2.netlify.app/",
+    role: "Frontend Developer",
+    category: "Product showcase",
+    status: "live",
+    features: [
+      "Full-screen hero with headline performance figures: power, 0-100 km/h time, top speed and drivetrain.",
+      "Factory finish selector and Sport, Performance and Black Edition calibrations with matching specifications.",
+      "Build configurator with live INR pricing.",
+      "Sections for exterior design, technology and cabin craftsmanship, in a responsive dark layout."
+    ]
+  },
+  {
+    id: "new-look-beauty-point",
+    title: "New Look Beauty Point - Salon & Bridal Studio",
+    description: "A website for a beauty salon in Sector 11, Gurugram, covering the treatment menu, bridal services, a work gallery, Google reviews and appointment requests.",
+    tags: ["Next.js", "Tailwind CSS", "SEO", "Responsive UI"],
+    liveUrl: "https://new-look-beauty-point.netlify.app/",
+    role: "Frontend Developer",
+    category: "Business website",
+    status: "live",
+    features: [
+      "Treatment menu for hair color, keratin, cuts and spa rituals, plus a dedicated bridal services section.",
+      "Gallery of recent work, Google rating and client reviews.",
+      "Appointment request calls to action, with address, opening hours and phone number in the header.",
+      "Local search metadata for a Gurugram salon, in a responsive layout."
+    ]
+  },
+  {
     id: "shubham-threads",
-    title: "Shubham Threads - Modern E-Commerce Store",
-    description: "A modern fashion storefront built with React, featuring a responsive product catalog and shopping experience. Currently in active development.",
+    title: "Shubham Threads - Premium Fashion Store",
+    description: "An ethnic wear storefront with category browsing for Indian suits, a wishlist and bag, and delivery, returns and size information for shoppers.",
+    tags: ["Next.js", "E-Commerce", "Tailwind CSS", "Responsive UI"],
+    liveUrl: "https://shubham-threads-j6m8.netlify.app/",
+    role: "Frontend Developer",
+    category: "E-commerce",
+    status: "live",
+    features: [
+      "Homepage hero and suit category browsing: Anarkali, Gharara, Sharara, Palazzo, Patiala and more.",
+      "Search, wishlist, bag and sign-in controls in a sticky header.",
+      "FAQ, shipping, returns and size guide content for shoppers.",
+      "Responsive layout with a promotional offers ticker."
+    ]
+  },
+  {
+    id: "shubham-threads-concept",
+    title: "Shubham Threads Concept - Early Storefront Design",
+    description: "An earlier design concept for the Shubham Threads storefront, built with React. Kept as concept art next to the live store.",
     tags: ["React.js", "Node.js", "E-Commerce", "Tailwind CSS", "REST API", "State Management"],
     githubUrl: "https://github.com/rajat2859",
     liveUrl: "https://shubham-threads.netlify.app/",
     role: "Full Stack React Developer",
+    category: "Concept art",
+    status: "concept",
     features: [
       "Component-driven React storefront with product search and category-based shopping navigation.",
       "Scalable backend REST API handling inventory data, catalog categorization, and order schemas.",

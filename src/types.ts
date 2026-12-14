@@ -7,6 +7,9 @@ export interface Project {
   liveUrl: string;
   role: string;
   features: string[];
+  category: string;
+  status: "live" | "concept";
+  isClientProject?: boolean;
 }
 
 export interface Experience {

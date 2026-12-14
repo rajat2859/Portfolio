@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { PROJECTS } from "../src/data/portfolioData";
 
 test("serves portfolio content, metadata, and assets before hydration", async ({ request }) => {
   const response = await request.get("/");
@@ -11,7 +12,7 @@ test("serves portfolio content, metadata, and assets before hydration", async ({
   expect(html).toContain("Design-minded.");
   expect(html).toContain('id="experience"');
   expect(html).toContain('id="contact"');
-  for (const asset of ["/favicon.svg", "/projects/top-grade-movers.png", "/projects/shubham-threads.png"]) {
+  for (const asset of ["/favicon.svg", "/projects/top-grade-movers.png", "/projects/motion-gt-rx.png", "/projects/new-look-beauty-point.png", "/projects/shubham-threads.png", "/projects/shubham-threads-concept.png"]) {
     expect((await request.get(asset)).status()).toBe(200);
   }
   expect((await request.get("/missing-page")).status()).toBe(404);
@@ -26,12 +27,12 @@ test("hydrates filters, details, and contact controls without browser errors", a
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  await expect(page.locator(".project-card")).toHaveCount(2);
+  await expect(page.locator(".project-card")).toHaveCount(PROJECTS.length);
   const filters = page.getByRole("group", { name: "Filter projects by technology" });
   await filters.getByRole("button", { name: "WordPress", exact: true }).click();
   await expect(page.locator(".project-card")).toHaveCount(1);
   await filters.getByRole("button", { name: "All", exact: true }).click();
-  await expect(page.locator(".project-card")).toHaveCount(2);
+  await expect(page.locator(".project-card")).toHaveCount(PROJECTS.length);
   await page.getByRole("button", { name: "View Technical Details" }).first().click();
   await expect(page.locator(".project-details").first()).toBeVisible();
   await page.getByRole("button", { name: "Hide Technical Details" }).click();

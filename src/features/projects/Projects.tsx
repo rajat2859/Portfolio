@@ -11,6 +11,7 @@ export default function Projects() {
     "All",
     "WordPress",
     "React.js",
+    "Next.js",
     "PHP",
     "Node.js",
     "SEO",

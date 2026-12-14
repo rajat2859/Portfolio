@@ -637,7 +637,8 @@ button:disabled {
   background: #e9e4df;
   overflow: hidden;
 }
-.preview-shubham-threads {
+.preview-shubham-threads,
+.preview-shubham-threads-concept {
   background: #e2e9e6;
 }
 .preview-browser {

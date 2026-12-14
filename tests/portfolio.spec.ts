@@ -12,7 +12,7 @@ test("serves portfolio content, metadata, and assets before hydration", async ({
   expect(html).toContain("Design-minded.");
   expect(html).toContain('id="experience"');
   expect(html).toContain('id="contact"');
-  for (const asset of ["/favicon.svg", "/projects/top-grade-movers.png", "/projects/motion-gt-rx.png", "/projects/new-look-beauty-point.png", "/projects/shubham-threads.png", "/projects/shubham-threads-concept.png"]) {
+  for (const asset of ["/favicon.svg", "/projects/top-grade-movers.png", "/projects/motion-gt-rx.png", "/projects/new-look-beauty-point.png", "/projects/shubham-threads.png"]) {
     expect((await request.get(asset)).status()).toBe(200);
   }
   expect((await request.get("/missing-page")).status()).toBe(404);

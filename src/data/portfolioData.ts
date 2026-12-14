@@ -144,22 +144,5 @@ export const PROJECTS: Project[] = [
       "FAQ, shipping, returns and size guide content for shoppers.",
       "Responsive layout with a promotional offers ticker."
     ]
-  },
-  {
-    id: "shubham-threads-concept",
-    title: "Shubham Threads Concept - Early Storefront Design",
-    description: "An earlier design concept for the Shubham Threads storefront, built with React. Kept as concept art next to the live store.",
-    tags: ["React.js", "Node.js", "E-Commerce", "Tailwind CSS", "REST API", "State Management"],
-    githubUrl: "https://github.com/rajat2859",
-    liveUrl: "https://shubham-threads.netlify.app/",
-    role: "Full Stack React Developer",
-    category: "Concept art",
-    status: "concept",
-    features: [
-      "Component-driven React storefront with product search and category-based shopping navigation.",
-      "Scalable backend REST API handling inventory data, catalog categorization, and order schemas.",
-      "Client-side cart state management with persistent storage and localized checkout calculation.",
-      "Continuous deployment workflow on Netlify with fully responsive mobile-first UI patterns."
-    ]
   }
 ];

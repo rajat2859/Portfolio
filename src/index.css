@@ -614,9 +614,11 @@ button:disabled {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
   gap: 28px;
-  align-items: start;
+  align-items: stretch;
 }
 .project-card {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
   border: 1px solid #dce0e5;
   border-radius: 12px;
@@ -634,12 +636,8 @@ button:disabled {
   display: block;
   position: relative;
   padding: 20px 20px 0;
-  background: #e9e4df;
+  background: #ebe9e5;
   overflow: hidden;
-}
-.preview-shubham-threads,
-.preview-shubham-threads-concept {
-  background: #e2e9e6;
 }
 .preview-browser {
   display: flex;
@@ -714,6 +712,9 @@ button:disabled {
   color: var(--ink);
 }
 .project-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
   padding: 24px;
 }
 .project-meta {
@@ -723,7 +724,7 @@ button:disabled {
   flex-wrap: wrap;
   gap: 10px;
   color: var(--muted);
-  font-size: 9px;
+  font-size: 11px;
 }
 .project-meta > span:first-child {
   text-transform: uppercase;
@@ -760,6 +761,7 @@ button:disabled {
   flex-wrap: wrap;
   gap: 6px;
   margin-top: 20px;
+  margin-bottom: 20px;
 }
 .project-tags span {
   padding: 5px 8px;
@@ -776,7 +778,7 @@ button:disabled {
   justify-content: space-between;
   gap: 8px;
   width: 100%;
-  margin-top: 20px;
+  margin-top: auto;
   padding: 12px 0;
   border-top: 1px solid var(--line);
   color: var(--muted);
